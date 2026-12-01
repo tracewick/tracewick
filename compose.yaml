@@ -81,7 +81,7 @@ services:
   # service, served by PHP-FPM behind nginx and by RoadRunner. Start it with `make app-up`.
 
   postgres:
-    image: postgres:19.0
+    image: postgres:18.7
     profiles: [app]
     environment:
       POSTGRES_USER: app
