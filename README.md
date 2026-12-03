@@ -8,7 +8,7 @@ Tracewick is a sampling profiler for PHP, built on [ext-excimer](https://www.med
 meant to run continuously in production.
 
 > [!WARNING]
-> Tracewick **1.0.0-rc.1 is a release candidate**, not the final 1.0 release. The intended public
+> Tracewick **1.0.0-rc.2 is a release candidate**, not the final 1.0 release. The intended public
 > API is documented below; compatibility fixes may still be needed during RC validation. Pin the
 > candidate explicitly and read the migration notes before upgrading from 0.2.
 
@@ -33,8 +33,8 @@ The [public API boundary and compatibility policy](docs/compatibility.md) identi
 
 ## Requirements
 
-- PHP 8.2–8.6 in this development branch; published v1.0.0-rc.1 supports PHP 8.2–8.5.
-  PHP 8.6 requires [Excimer 1.2.8](docs/install-excimer.md#php-86) and a subsequent Tracewick release.
+- PHP 8.2–8.6; PHP 8.6 support starts with this candidate and requires
+  [Excimer 1.2.8](docs/install-excimer.md#php-86).
 - [ext-excimer](https://www.mediawiki.org/wiki/Excimer) to collect profiles (optional at install time)
 
 **Fail-open.** Public profiler/sink calls catch failures and never throw into the host application.
@@ -46,7 +46,7 @@ Recreate/restart workers to apply it to existing profilers; see the
 ## Installation
 
 ```bash
-composer require 'tracewick/tracewick:1.0.0-rc.1'
+composer require 'tracewick/tracewick:1.0.0-rc.2'
 ```
 
 For releases with signed assets, [verify the release ZIP and SBOM](docs/verify-release.md).

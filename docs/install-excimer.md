@@ -41,8 +41,8 @@ must pass their own CI. They do not establish Alpine or production capacity resu
 The stand pins 1.2.8 on PHP 8.6 and retains 1.2.7 on PHP 8.2–8.5. There is no dev-source
 fallback or Composer platform bypass. Use a [fresh build](../CONTRIBUTING.md#updating-the-stand)
 when changing the extension pin. Historical benchmarks and soak reports retain their original
-PHP/extension versions. Published Tracewick v1.0.0-rc.1 excludes PHP 8.6; this branch adds support
-for a subsequent release.
+PHP/extension versions. Tracewick v1.0.0-rc.1 excludes PHP 8.6; support starts with the
+1.0.0-rc.2 candidate.
 
 ## PIE (recommended)
 
