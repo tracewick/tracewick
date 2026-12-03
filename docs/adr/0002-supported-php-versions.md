@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-29
-- Updated: 2026-11-20
+- Updated: 2026-12-03
 
 ## Context
 
@@ -13,21 +13,22 @@ not establish that the latest released Excimer builds on it.
 
 In November 2026 PHP 8.2 receives security fixes only (until 31 December 2026), 8.3–8.5 are
 supported releases, and PHP 8.6.0 became stable on 19 November 2026. Excimer 1.2.7 does not build
-on 8.6; its upstream compatibility fix is still unreleased. See the exact
-[pending release and installation status](../install-excimer.md#php-86).
+on 8.6; Excimer 1.2.8, released on 3 December 2026, includes the compatibility fix. See
+[installation and validation evidence](../install-excimer.md#php-86).
 
 ## Decision
 
 - Tracewick supports every PHP version that receives active or security support from the PHP
   project at the time of a release. PHP currently supports 8.2–8.6; Tracewick's admission of
-  8.6 is pending a compatible released Excimer and CI validation.
+  8.6 is validated with released Excimer 1.2.8 in the dependency matrix and stand.
 - `composer.json` lists the supported versions explicitly (`~8.2.0 || ~8.3.0 || ...`), so a new
   PHP version is supported only after CI has run on it.
 - Support for a new PHP version is added as soon as its first RC is available in CI and released
-  in the next minor version. The PHP 8.6 stand uses the stable PHP image but waits on an exact
-  Excimer 1.2.8 release pin (not yet published or announced). Blocking jobs fail until that
-  dependency exists and passes the tests; no dev-source fallback or Composer platform bypass
-  is used. PHP 8.5 remains the default local stand with released Excimer 1.2.7.
+  in the next minor version. The PHP 8.6 stand uses the stable PHP image and released
+  Excimer 1.2.8. Blocking jobs require the extension to build, load and pass the tests;
+  no dev-source fallback or Composer platform bypass is used. PHP 8.5 remains the default
+  local stand with released Excimer 1.2.7. PHP 8.6 support is not part of v1.0.0-rc.1;
+  it becomes available in a subsequent release containing this change.
 - Dropping a PHP version that reached end of life happens in a minor release, never in a patch
   release, and is announced in `CHANGELOG.md` one release in advance.
 - The code targets the oldest supported version; Rector's level set follows it.

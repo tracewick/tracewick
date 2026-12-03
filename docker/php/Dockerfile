@@ -15,8 +15,8 @@ FROM composer:2 AS composer
 
 FROM php:${PHP_VERSION}-cli-bookworm
 
-# Packagist constraint for wikimedia/excimer. Make selects the pending 1.2.8
-# release for PHP 8.6; missing releases must fail the build without a dev fallback.
+# Packagist constraint for wikimedia/excimer. Make selects released 1.2.8
+# for PHP 8.6; no dev-source fallback is used.
 ARG EXCIMER_PIE_CONSTRAINT=1.2.7
 
 COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie

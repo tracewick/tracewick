@@ -61,19 +61,17 @@ built on first use; after changing anything under `docker/php/`, rebuild it with
 `make stand-build`. The PHP container runs as your user, so files it creates in the working copy
 stay yours.
 
-The pending PHP 8.6 job uses the stable Docker image (`php:8.6-cli-bookworm`):
+The PHP 8.6 job uses the stable Docker image (`php:8.6-cli-bookworm`):
 
 ```bash
 make stand-build PHP_VERSION=8.6
 make stand-test PHP_VERSION=8.6
 ```
 
-PHP 8.6.0 was released on 19 November 2026. Excimer 1.2.7 does not build on it (removed Zend
-APIs), so the 8.6 stand and matrix reserve the exact next patch version, `1.2.8`. As of
-20 November it is not published or announced by upstream. The build is expected to fail until
-that package exists; no dev source or platform bypass is used. The proposed Composer range
-includes 8.6, but promotion must wait until the released extension passes all checks. Older PHP, including the default 8.5 stand, keeps released Excimer 1.2.7.
-See [the dependency status and rerun procedure](docs/install-excimer.md#php-86).
+PHP 8.6 uses released Excimer 1.2.8, published on 3 December 2026. The released package
+passed the lowest/highest dependency jobs and the real-extension stand. Older PHP versions,
+including the default 8.5 stand, retain Excimer 1.2.7. No dev source or platform bypass is used.
+See [installation and validation evidence](docs/install-excimer.md#php-86).
 
 The stand is for developing and testing Tracewick only. Neither `compose.yaml` nor `docker/` ships
 in the Composer package. Its PHP image deliberately runs with strict development settings
@@ -162,14 +160,12 @@ Backend and Excimer versions are pinned; Dependabot proposes backend image updat
 `compose.yaml` into `develop`. PHP follows its minor tag (`php:8.5-cli-bookworm` by default), so
 rebuilds pick up patch releases. Composer and PIE images also follow their tooling tags.
 Excimer is installed with [PIE](https://php.github.io/pie/) (`EXCIMER_PIE_CONSTRAINT` in
-`compose.yaml` / `docker/php/Dockerfile`): 1.2.7 for PHP 8.2–8.5 and pending 1.2.8 for 8.6.
-`make alpine-php-build PHP_VERSION=8.6` selects the same pending release pin. Direct
+`compose.yaml` / `docker/php/Dockerfile`): 1.2.7 for PHP 8.2–8.5 and 1.2.8 for 8.6.
+`make alpine-php-build PHP_VERSION=8.6` selects the same released pin. Direct
 `docker compose` / `docker build` calls must supply that override themselves; prefer Make.
 The blocking `Stand` workflow checks PHP 8.6 on relevant PRs and the full configured PHP matrix
-on `main`, `develop` and manual runs. After 1.2.8 appears on Packagist, manually rerun the failed
-CI jobs: publication in another repository does not trigger them. If upstream chooses another
-release number, update the exact pin in Make and CI first. For a local retry, rebuild before
-running tests so an old image containing a dev extension cannot give a misleading green result:
+on `main`, `develop` and manual runs. When changing a pin, rebuild before running tests so
+an old image containing a dev extension cannot give a misleading green result:
 
 ```bash
 PHP_VERSION=8.6 EXCIMER_PIE_CONSTRAINT=1.2.8 docker compose build --pull --no-cache php
@@ -245,7 +241,33 @@ version after it.
 
 release-please computes the version from the commits since the last release; the release pull
 request shows it in its title. To choose another version, add a `Release-As: <version>` footer to a
-commit that lands on `main`, for example the merge commit of the release branch.
+commit that lands on `main`. Put it on a parseable Conventional Commit in the release branch;
+GitHub's default `Merge pull request #N` subject is not parsed.
+
+### Release candidates
+
+The 1.0 candidate series uses `versioning: prerelease`, `prerelease-type: rc` and
+`prerelease: true` in `release-please-config.json`. The first setting controls version bumps;
+the last also marks the GitHub Release as a prerelease.
+
+For the first candidate, include this footer on the preparation commit:
+
+```text
+chore: prepare 1.0.0-rc.1
+
+Release-As: 1.0.0-rc.1
+```
+
+Follow the same two-PR procedure above: the maintainer merges the preparation branch with a
+merge commit, then reviews and merges the generated `chore: release 1.0.0-rc.1` PR. The bot
+creates `v1.0.0-rc.1`; do not create the tag or edit the generated manifest/changelog manually.
+The candidate's README installation command becomes usable after publication to Packagist.
+
+For later candidates, keep prerelease mode and update the documented candidate version;
+release-please increments the RC suffix for fixes to this series. To select a particular
+candidate explicitly, add a new `Release-As` footer. For the final release, switch `versioning`
+to `default`, set `prerelease: false`, remove `prerelease-type`, and use `Release-As: 1.0.0` on
+a Conventional Commit. Review the generated version and GitHub prerelease status before merging.
 
 ### Release automation setup (maintainers)
 

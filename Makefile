@@ -3,8 +3,8 @@
 COMPOSER ?= composer
 PHP_VERSION ?= 8.5
 
-# Excimer 1.2.7 cannot build on PHP 8.6 (removed Zend APIs). Reserve the next
-# patch version; 8.6 builds must stay blocked until that release is available.
+# Excimer 1.2.7 cannot build on PHP 8.6 (removed Zend APIs).
+# PHP 8.6 uses released Excimer 1.2.8.
 ifneq (,$(filter 8.6 8.6.%,$(PHP_VERSION)))
 EXCIMER_PIE_CONSTRAINT ?= 1.2.8
 else
@@ -68,7 +68,7 @@ ci: ## Run every check CI runs on a pull request
 	$(COMPOSER) ci
 	$(COMPOSER) audit
 
-stand-build: ## Build the stand's PHP image (PHP_VERSION=8.5; 8.6 awaits Excimer 1.2.8)
+stand-build: ## Build the stand's PHP image (PHP_VERSION=8.5; 8.6 uses Excimer 1.2.8)
 	$(STAND_ENV) docker compose build php
 
 stand-up: ## Start Pyroscope, Grafana, the OTel Collector and Toxiproxy
