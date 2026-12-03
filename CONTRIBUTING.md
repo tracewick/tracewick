@@ -55,7 +55,7 @@ make stand-shell   # open a shell in the PHP container
 make stand-down    # stop everything and remove volumes
 ```
 
-Set `PHP_VERSION` (8.2–8.5 supported; 8.5 by default) to use another PHP version, for example
+Set `PHP_VERSION` (8.2–8.6 supported; 8.5 by default) to use another PHP version, for example
 `make stand-test PHP_VERSION=8.2`. Each PHP version gets its own image (`tracewick-php:<version>`),
 built on first use; after changing anything under `docker/php/`, rebuild it with
 `make stand-build`. The PHP container runs as your user, so files it creates in the working copy
