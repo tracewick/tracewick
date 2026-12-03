@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0-rc.2](https://github.com/tracewick/tracewick/compare/v1.0.0-rc.1...v1.0.0-rc.2) (2026-12-03)
+
+
+### Added
+
+* support PHP 8.6 with released Excimer ([#95](https://github.com/tracewick/tracewick/issues/95)) ([597e9b4](https://github.com/tracewick/tracewick/commit/597e9b485b530ffe17d1b60a9cf3998f5dc6043c))
+
+
+### Chores
+
+* prepare 1.0.0-rc.2 ([d182db5](https://github.com/tracewick/tracewick/commit/d182db51996dcc3bb8f7ce23f01084ad138808d0))
+
 ## [1.0.0-rc.1](https://github.com/tracewick/tracewick/compare/v0.2.0...v1.0.0-rc.1) (2026-11-22)
 
 
