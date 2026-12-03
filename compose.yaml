@@ -15,7 +15,7 @@ services:
       context: docker/php
       args:
         PHP_VERSION: ${PHP_VERSION:-8.5}
-        # PIE Packagist pin (not PECL). Override with EXCIMER_PIE_CONSTRAINT=dev-master for PHP 8.6 RC.
+        # PIE Packagist pin; Make selects the pending 1.2.8 release for PHP 8.6.
         EXCIMER_PIE_CONSTRAINT: ${EXCIMER_PIE_CONSTRAINT:-1.2.7}
     image: tracewick-php:${PHP_VERSION:-8.5}
     # Started on demand with `docker compose run`, not by `docker compose up`.
@@ -26,20 +26,18 @@ services:
       PYROSCOPE_TOXIC_URL: http://toxiproxy:14040
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       TOXIPROXY_URL: http://toxiproxy:8474
-      # Set to `php` for PHP_VERSION=*-rc stands (Makefile); empty on stable versions.
-      COMPOSER_IGNORE_PLATFORM_REQ: ${COMPOSER_IGNORE_PLATFORM_REQ:-}
     volumes:
       - .:/app
       - composer-cache:/composer-cache
 
   pyroscope:
-    image: grafana/pyroscope:2.4.3
+    image: grafana/pyroscope:2.4.4
     # The image is distroless and has no tool for a healthcheck; poll /ready from the host instead.
     ports:
       - 127.0.0.1:4040:4040
 
   grafana:
-    image: grafana/grafana:13.3.1
+    image: grafana/grafana:13.3.2
     depends_on: [pyroscope]
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: 'true'
@@ -58,7 +56,7 @@ services:
       retries: 24
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.165.0
+    image: otel/opentelemetry-collector-contrib:0.166.0
     command: [--config=/etc/otelcol/config.yaml, --feature-gates=service.profilesSupport]
     depends_on: [pyroscope]
     volumes:

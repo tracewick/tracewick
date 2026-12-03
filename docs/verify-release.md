@@ -21,7 +21,7 @@ Install Cosign 3 (CI uses 3.1.4) and use a new directory. Choose an actual signe
 release; the version below is an example, not a claim that an RC exists.
 
 ```bash
-VER=1.0.0-rc.1
+VER=1.0.0-rc.2
 PREFIX="tracewick-$VER"
 gh release download "v$VER" --repo tracewick/tracewick \
   --pattern "$PREFIX.zip" --pattern "$PREFIX.sbom.json" \

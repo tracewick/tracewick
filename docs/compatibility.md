@@ -1,6 +1,6 @@
 # Public API and compatibility
 
-Tracewick 1.0.0-rc.1 is a release candidate for the public contract below. Pin the candidate
+Tracewick 1.0.0-rc.2 is a release candidate for the public contract below. Pin the candidate
 explicitly and read the migration notes before upgrading from 0.2. Compatibility fixes may still
 be needed during RC validation; the stable-version promise starts with the final 1.0.0 release.
 
@@ -112,37 +112,33 @@ The current change introduces no new format, dual reader or automatic migration.
 
 ## Compatibility evidence
 
-Snapshot: 2026-11-22. This lists declared ranges and direct evidence separately; it is not a
+Snapshot: 2026-12-03. This lists declared ranges and direct evidence separately; it is not a
 claim that every possible version combination or platform has been tested.
 
 | Component | Declared range / status | Direct evidence |
 | --- | --- | --- |
-| Core PHP | `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0` | PHPUnit lowest/highest matrix; real Excimer stand on supported PHP versions |
-| PHP 8.6 | Excluded by Composer's supported PHP constraint | Released Excimer 1.2.7 does not build on 8.6; support remains pending in [#95](https://github.com/tracewick/tracewick/pull/95), outside this candidate |
-| Excimer | Optional at installation; needed for sampling | Stable stand pin 1.2.7; older/newer versions are not certified by that pin |
-| Pyroscope | Push API and pprof path | Current stand/reference app pin 2.4.3 (dependency update #85); recorded capacity/soak evidence pins 2.4.2. A second major and Grafana Cloud live validation are not established by this stand |
-| Symfony bundle | PHP 8.2–8.5; Symfony `^6.4 || ^7.0 || ^8.0`; core `^0.2` | Bundle CI uses Symfony 6.4 / 7.4 / 8.1 across selected PHP versions; runs without Excimer |
+| Core PHP | `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0` | PHPUnit lowest/highest matrix; real Excimer stand on supported PHP versions |
+| PHP 8.6 | Supported starting with 1.0.0-rc.2; absent from v1.0.0-rc.1 | Released Excimer 1.2.8 builds and loads on PHP 8.6.0; [lowest/highest CI](https://github.com/tracewick/tracewick/actions/runs/44697470300) and [stand](https://github.com/tracewick/tracewick/actions/runs/44697470288) passed on 3 December 2026 |
+| Excimer | Optional at installation; needed for sampling | Released stand pins: 1.2.7 on PHP 8.2–8.5 and 1.2.8 on PHP 8.6 |
+| Pyroscope | Push API and pprof path | Current stand/reference app pin 2.4.4 (dependency update #101); recorded capacity/soak evidence pins 2.4.2. A second major and Grafana Cloud live validation are not established by this stand |
+| Symfony bundle | PHP 8.2–8.5; Symfony `^6.4 || ^7.0 || ^8.0`; core `^0.2 || ^1.0` | Bundle CI uses Symfony 6.4 / 7.4 / 8.1 across selected PHP versions; runs without Excimer |
 | PHP / Go delivery | Spool v2, compact-stacks schema 1 | Shared v2 fixtures and delivery/readback tests; use tested release pairs or recorded source pins |
 
-The bundle's released `^0.2` requirement does not accept core 1.0/RC. Before releasing an RC
-pair, run the bridge's existing unit/functional suite against the proposed core source, review
-Composer constraints and publish the actual tested package versions/source pins. A green bundle
-run using only the released 0.2 dependency does not prove compatibility with a future RC. Do not
-invent compatible RC versions before they exist, or require Excimer in bridge CI for this check.
+The released Symfony bundle 1.0.0-rc.1 accepts core `^0.2 || ^1.0`; its declared PHP range
+remains 8.2–8.5. Core PHP 8.6 validation does not extend the bundle's PHP constraint.
+Before recommending a published RC pair, verify Composer installation against the actual
+published versions. Do not require Excimer in the bridge's unit/functional CI for this check.
 
-The [current-development benchmark campaign](https://github.com/tracewick/benchmarks/pull/11)
-records a source preflight of core `edb2427` with bundle `7928d3e`, including its existing
-unit/functional suite and real-Excimer delivery checks. This candidate starts from that core
-snapshot; preparation changes release configuration and documentation, not runtime code.
-Source preflight does not verify published RC packages. Bundle constraint changes remain in
-[bundle #25](https://github.com/tracewick/symfony-bundle/pull/25); repeat Composer installation
-against the actual published core RC before releasing the bundle pair.
+The [benchmark campaign](https://github.com/tracewick/benchmarks/pull/11) records the historical
+RC1 source preflight of core `edb2427` with bundle `7928d3e`. It is not a measurement of RC2
+or verification of published RC2 packages. RC2 adds PHP 8.6 admission and updates development
+images and CI tooling; `src/`, `tests/` and `bin/` are unchanged from core v1.0.0-rc.1.
 
 On Linux with Excimer 1.2.7, initialize/start profiling after a worker fork or a fresh `exec`.
 Inherited native timer state is not fork-safe; `stop()` and PID detection do not establish
 safety. See [runtime.md](runtime.md#forking-workers) and [issue #86](https://github.com/tracewick/tracewick/issues/86).
 
-## Migration from 0.2 to 1.0.0-rc.1
+## Migration from 0.2 to 1.0.0-rc.2
 
 - `DiagnosticLogger` no longer accepts `directory`; it was ignored. Use
   `new DiagnosticLogger($logger, intervalMs: 1_000, clock: $clock)`. For positional calls, the
@@ -155,3 +151,10 @@ safety. See [runtime.md](runtime.md#forking-workers) and [issue #86](https://git
 
 These are pre-1.0 signature/boundary changes, not a new stable release. Sampling, rotation,
 buffering, profile weights, spool bytes and delivery policy are unchanged.
+
+### Upgrading from 1.0.0-rc.1
+
+No PHP API, spool-format or runtime configuration migration is required. RC2 adds PHP 8.6
+to the supported Composer range; install Excimer 1.2.8 when profiling on PHP 8.6.
+The default local stand remains PHP 8.5 with Excimer 1.2.7. Existing benchmark results keep
+their recorded PHP, extension and backend versions.
