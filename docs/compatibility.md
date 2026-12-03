@@ -112,14 +112,14 @@ The current change introduces no new format, dual reader or automatic migration.
 
 ## Compatibility evidence
 
-Snapshot: 2026-11-22. This lists declared ranges and direct evidence separately; it is not a
+Snapshot: 2026-12-03. This lists declared ranges and direct evidence separately; it is not a
 claim that every possible version combination or platform has been tested.
 
 | Component | Declared range / status | Direct evidence |
 | --- | --- | --- |
-| Core PHP | `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0` | PHPUnit lowest/highest matrix; real Excimer stand on supported PHP versions |
-| PHP 8.6 | Excluded by Composer's supported PHP constraint | Released Excimer 1.2.7 does not build on 8.6; support remains pending in [#95](https://github.com/tracewick/tracewick/pull/95), outside this candidate |
-| Excimer | Optional at installation; needed for sampling | Stable stand pin 1.2.7; older/newer versions are not certified by that pin |
+| Core PHP | `~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0` | PHPUnit lowest/highest matrix; real Excimer stand on supported PHP versions |
+| PHP 8.6 | Supported in this development branch; absent from v1.0.0-rc.1 | Released Excimer 1.2.8 builds and loads on PHP 8.6.0; [lowest/highest CI](https://github.com/tracewick/tracewick/actions/runs/44697470300) and [stand](https://github.com/tracewick/tracewick/actions/runs/44697470288) passed on 3 December 2026 |
+| Excimer | Optional at installation; needed for sampling | Released stand pins: 1.2.7 on PHP 8.2–8.5 and 1.2.8 on PHP 8.6 |
 | Pyroscope | Push API and pprof path | Current stand/reference app pin 2.4.3 (dependency update #85); recorded capacity/soak evidence pins 2.4.2. A second major and Grafana Cloud live validation are not established by this stand |
 | Symfony bundle | PHP 8.2–8.5; Symfony `^6.4 || ^7.0 || ^8.0`; core `^0.2` | Bundle CI uses Symfony 6.4 / 7.4 / 8.1 across selected PHP versions; runs without Excimer |
 | PHP / Go delivery | Spool v2, compact-stacks schema 1 | Shared v2 fixtures and delivery/readback tests; use tested release pairs or recorded source pins |

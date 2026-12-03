@@ -33,7 +33,8 @@ The [public API boundary and compatibility policy](docs/compatibility.md) identi
 
 ## Requirements
 
-- PHP 8.2–8.5 (PHP 8.6 support is pending released Excimer support; see [#95](https://github.com/tracewick/tracewick/pull/95))
+- PHP 8.2–8.6 in this development branch; published v1.0.0-rc.1 supports PHP 8.2–8.5.
+  PHP 8.6 requires [Excimer 1.2.8](docs/install-excimer.md#php-86) and a subsequent Tracewick release.
 - [ext-excimer](https://www.mediawiki.org/wiki/Excimer) to collect profiles (optional at install time)
 
 **Fail-open.** Public profiler/sink calls catch failures and never throw into the host application.
