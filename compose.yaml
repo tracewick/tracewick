@@ -31,13 +31,13 @@ services:
       - composer-cache:/composer-cache
 
   pyroscope:
-    image: grafana/pyroscope:2.4.4
+    image: grafana/pyroscope:2.5.1
     # The image is distroless and has no tool for a healthcheck; poll /ready from the host instead.
     ports:
       - 127.0.0.1:4040:4040
 
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.1
     depends_on: [pyroscope]
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: 'true'
@@ -56,7 +56,7 @@ services:
       retries: 24
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.166.0
+    image: otel/opentelemetry-collector-contrib:0.167.0
     command: [--config=/etc/otelcol/config.yaml, --feature-gates=service.profilesSupport]
     depends_on: [pyroscope]
     volumes:
@@ -79,7 +79,7 @@ services:
   # service, served by PHP-FPM behind nginx and by RoadRunner. Start it with `make app-up`.
 
   postgres:
-    image: postgres:18.7
+    image: postgres:19.0
     profiles: [app]
     environment:
       POSTGRES_USER: app
